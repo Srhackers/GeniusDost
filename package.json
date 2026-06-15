@@ -1,0 +1,40 @@
+{
+  "name": "geniusdost",
+  "version": "1.4.0",
+  "description": "Run AI models locally. Cybersecurity. Multilingual (Urdu + English). Open source.",
+  "author": "Srhackers",
+  "license": "MIT",
+  "homepage": "https://geniusdost.ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Srhackers/geniusdost.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Srhackers/geniusdost/issues"
+  },
+  "keywords": [
+    "ai",
+    "llm",
+    "urdu",
+    "multilingual",
+    "cybersecurity",
+    "ethical-hacking",
+    "open-source",
+    "local-ai",
+    "mcp",
+    "cli"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "lint": "eslint src --ext .ts,.tsx",
+    "type-check": "tsc --noEmit",
+    "format": "prettier --write src/"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}

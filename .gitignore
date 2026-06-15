@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+.vite/
+
+# Environment & Secrets — NEVER commit
+.env
+.env.local
+.env.*
+*.key
+*.pem
+secrets/
+config/secrets*
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# TypeScript
+*.tsbuildinfo
+
+# Testing
+coverage/
+
+# Model weights (large binary files — use git-lfs)
+*.gguf
+*.bin
+*.safetensors
+models/weights/
+
+# Temp
+tmp/
+temp/

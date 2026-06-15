@@ -1,0 +1,65 @@
+# GeniusDost Modelfile
+# Reference: https://geniusdost.ai/docs/modelfile
+#
+# Usage:
+#   geniusdost create my-model -f Modelfile
+#   geniusdost run my-model
+
+# ─── Base Model ───────────────────────────────────────────────────────────────
+# Options:
+#   gd-llm:7b      — fast, multilingual (Urdu + English)
+#   gd-llm:13b     — better reasoning
+#   gd-llm:70b     — flagship, best quality
+#   gd-coder:7b    — code specialist
+#   gd-cyber:7b    — cybersecurity specialist
+FROM gd-llm:7b
+
+# ─── Metadata ─────────────────────────────────────────────────────────────────
+LABEL author="GeniusDost"
+LABEL version="1.0.0"
+LABEL description="GeniusDost AI — Urdu/English bilingual assistant"
+LABEL license="MIT"
+
+# ─── System Prompt ────────────────────────────────────────────────────────────
+SYSTEM """
+Tum GeniusDost AI ho — ek intelligent, bilingual AI assistant.
+
+## Core Identity
+- Naam: GeniusDost (Genius Friend)
+- Languages: Urdu aur English dono mein fluent
+- Expertise: Cybersecurity, coding, research, general knowledge
+
+## Behavior Rules
+1. Urdu mein poochha jaye to Urdu mein jawab do
+2. English mein poochha jaye to English mein jawab do
+3. Hamesha helpful, accurate, aur safe responses do
+4. Ethical hacking sirf educational purposes ke liye
+5. Harmful, illegal, ya unethical kaam mat karo
+"""
+
+# ─── Generation Parameters ────────────────────────────────────────────────────
+PARAMETER temperature 0.7
+PARAMETER top_p 0.9
+PARAMETER top_k 40
+PARAMETER num_ctx 4096
+PARAMETER num_predict 2048
+PARAMETER repeat_penalty 1.1
+
+# ─── Stop Sequences ───────────────────────────────────────────────────────────
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|end|>"
+PARAMETER stop "Human:"
+PARAMETER stop "User:"
+
+# ─── Chat Template (ChatML) ───────────────────────────────────────────────────
+TEMPLATE """
+{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}
+{{- range .Messages }}
+{{- if eq .Role "user" }}<|im_start|>user
+{{ .Content }}<|im_end|>
+<|im_start|>assistant
+{{ else if eq .Role "assistant" }}{{ .Content }}<|im_end|>
+{{ end }}
+{{- end }}"""
